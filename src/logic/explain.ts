@@ -26,21 +26,38 @@ export function explainVerdict(result: Result): string {
       return explainIncomplete(result)
     case 'likely':
       if (onlyUnsure('skill', result.flagged)) {
-        return `${name('skill')} ranks first, but only because its answers are Unsure. Settle those before building a course.`
+        return `${name('skill')} ranks first, but only because its questions are still open. Settle those before building a course.`
       }
       return `${name('skill')} ranks first, so people may not know how to do this well enough. Training or practice is a reasonable place to start.`
     case 'partly': {
       if (result.downgraded) {
-        return `${name('skill')} ranks first, but they have done this correctly before, so know-how is probably not what is missing. Find out what has changed before building a course.`
+        return `${name('skill')} ranks first, but they have done this correctly before, so a full course is probably more than is needed. Find out what has changed before building one.`
       }
-      const first = name(result.scores[0]!.area)
+      const area = result.scores[0]!.area
+      const first = name(area)
+      const skillOpen = onlyUnsure('skill', result.flagged)
+      if (onlyUnsure(area, result.flagged)) {
+        return skillOpen
+          ? `${name('skill')} and ${first} are flagged only because their questions are still open. Settle those before building a course.`
+          : `${name('skill')} is one possible cause. ${first} ranks first, but only because its questions are still open, so settle those before building a course.`
+      }
+      if (skillOpen) {
+        return `${first} ranks first. ${name('skill')} is flagged only because its questions are still open, so settle those before building a course.`
+      }
       return `${name('skill')} is one possible cause, but ${first} ranks first. Training may help, though it is worth looking at ${first} before building it.`
     }
     case 'unlikely': {
       const top = topAreas(result).map((s) => s.area)
-      return top.length
-        ? `Little in the answers points to a lack of know-how. Consider looking first at ${list(top)}.`
-        : 'No cause stands out in the answers. It is worth rechecking the gap itself: what should happen, what happens now and how you know.'
+      if (!top.length) {
+        return 'No cause stands out in the answers. It is worth rechecking the gap itself: what should happen, what happens now and how you know.'
+      }
+      const known = top.filter((area) => !onlyUnsure(area, result.flagged))
+      const open = top.filter((area) => onlyUnsure(area, result.flagged))
+      const look = known.length ? ` Consider looking first at ${list(known)}.` : ''
+      const settle = open.length
+        ? ` ${list(open)} ${open.length === 1 ? 'is flagged only because its' : 'are flagged only because their'} questions are still open, so settle those first.`
+        : ''
+      return `Little in the answers points to a lack of know-how.${look}${settle}`
     }
   }
 }

@@ -54,7 +54,7 @@ The areas follow a long line of work on performance, notably the job-level facto
 
 Requests are saved in your browser and nowhere else. There is no account and no analytics, and the app makes no requests to other hosts. One of the browser tests goes through a whole check and fails if it does.
 
-Clearing the browser’s data deletes the requests. Settings exports them all to one JSON file, and imports that file again.
+Clearing the browser’s data deletes the requests, and Safari may do so by itself after about a week without a visit. Settings exports them all to one JSON file, and imports that file again.
 
 ## Change the questions
 

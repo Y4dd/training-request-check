@@ -56,9 +56,9 @@ describe('plan gaps', () => {
   it('6: a verdict that rests on Unsure answers alone says so', () => {
     const result = evaluate(answersWith({ unsure: idsIn('skill') }))
     expect(result.verdict).toBe('likely')
-    expect(explainVerdict(result)).toMatch(/only because its answers are Unsure/)
+    expect(explainVerdict(result)).toMatch(/only because its questions are still open/)
     expect(onlyUnsure('skill', result.flagged)).toBe(true)
-    expect(explainVerdict(evaluate(answersWith({ flag: ['skill-1'], unsure: ['skill-3'] })))).not.toMatch(/Unsure/)
+    expect(explainVerdict(evaluate(answersWith({ flag: ['skill-1'], unsure: ['skill-3'] })))).not.toMatch(/still open/)
   })
 
   it('7: no area flagged says to recheck the gap', () => {
@@ -72,6 +72,45 @@ describe('plan gaps', () => {
     const { scores } = scoreAreas(questions, answersWith({ flag: ['expectations-1'] }, questions))
     expect((100 * 8) / 27).toBeLessThan(FLAG_AT)
     expect(scores[0]).toMatchObject({ score: FLAG_AT, flagged: true })
+  })
+})
+
+describe('the reason beside the verdict', () => {
+  const why = (given: Parameters<typeof answersWith>[0]) => explainVerdict(evaluate(answersWith(given)))
+
+  it('names the right areas', () => {
+    expect(why({ flag: ['skill-3', ...idsIn('consequences')] })).toContain('but Consequences ranks first')
+    expect(why({ flag: idsIn('consequences') })).toContain('looking first at Consequences.')
+  })
+
+  it('never calls an area a cause when only Unsure answers flag it', () => {
+    expect(why({ unsure: idsIn('feedback') })).toBe(
+      'Little in the answers points to a lack of know-how. Feedback is flagged only because its questions are still open, so settle those first.',
+    )
+    expect(why({ flag: idsIn('consequences'), unsure: idsIn('skill') })).toContain('Skill is flagged only because')
+    expect(why({ flag: ['skill-3'], unsure: idsIn('feedback') })).toContain('Feedback ranks first, but only because')
+    expect(why({ unsure: allIds })).toContain('Skill and Expectations are flagged only because')
+  })
+})
+
+describe('rules nothing else pins', () => {
+  it('scores over the answered questions only', () => {
+    const result = evaluate(answersWith({ flag: ['skill-2'], blank: ['skill-3'] }))
+    expect(result.scores.find((s) => s.area === 'skill')?.score).toBe(50)
+  })
+
+  it('hides the refresher when they have never done it', () => {
+    expect(suggestFor('skill', ['skill-1', 'skill-3'])).toEqual([SUGGESTIONS.find((s) => s.id === 'skill-train')!.text])
+  })
+
+  it('is unlikely when skill ranks first below the flag line', () => {
+    const result = evaluate(answersWith({ unsure: ['skill-2'] }))
+    expect(result.scores[0]?.area).toBe('skill')
+    expect(result.verdict).toBe('unlikely')
+  })
+
+  it('does not downgrade when "done before" is blank', () => {
+    expect(evaluate(answersWith({ flag: ['skill-2', 'skill-3'], blank: ['skill-1'] })).verdict).toBe('likely')
   })
 })
 

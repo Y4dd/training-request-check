@@ -71,10 +71,8 @@ export default function Home() {
   const empty = !rows.length
 
   function undo(check: Check) {
-    flushSync(() => {
-      saveCheck(check)
-      setRemoved(removed.filter((r) => r !== check))
-    })
+    // It stays in `removed`: when it could not be saved, this is the only copy.
+    flushSync(() => saveCheck(check))
     document.getElementById(`home-${check.request.id}`)?.focus()
   }
 
@@ -119,7 +117,7 @@ export default function Home() {
       <p className="vh" role="status">
         {last && (
           <>
-            Deleted “<bdi>{last.request.title}</bdi>”.
+            Deleted “<bdi>{last.request.title}</bdi>”. You can undo this until you leave this page.
           </>
         )}
       </p>
@@ -136,7 +134,7 @@ export default function Home() {
             undoable.includes(check) ? (
               <li className="home-row home-undo" key={check.request.id}>
                 <p aria-hidden="true">
-                  Deleted “<bdi>{check.request.title}</bdi>”
+                  Deleted “<bdi>{check.request.title}</bdi>”. You can undo this until you leave this page.
                 </p>
                 <button type="button" className="btn" autoFocus aria-label={`Undo deleting “${check.request.title}”`} onClick={() => undo(check)}>
                   Undo

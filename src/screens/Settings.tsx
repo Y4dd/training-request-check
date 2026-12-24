@@ -54,7 +54,7 @@ export default function Settings() {
       <p>
         {problem === 'blocked'
           ? 'Nothing is saved in this browser. Export your requests before you close this tab.'
-          : 'Everything is saved only in this browser, so an export is the only backup.'}
+          : 'Everything is saved only in this browser, so an export is the only backup. Safari may clear it after about a week without a visit.'}
       </p>
 
       <h2>Export</h2>

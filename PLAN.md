@@ -132,3 +132,17 @@ Written as the work went on. The repository starts from one commit, so this is t
 **Phase 5**
 
 - The same checks passed on GitHub before the first deploy. The live site was then driven in Chrome: the samples show their three verdicts, a summary prints on one page, and there were no errors and no requests to other hosts.
+
+**After release** (three fresh sessions reviewed the finished app without editing it)
+
+- An imported id that cannot be part of an address blanked the app on every visit. Such a file is refused now, and so is a request with a blank required field.
+- An edit lost to an older copy when that copy came from a computer with a fast clock. The edit made here now counts as the newer one.
+- The reason beside a verdict could call an area a cause when only Unsure answers flagged it. It now says the questions are still open.
+- “Know-how is probably not what is missing” clashed with advising a refresher. It now says a full course is probably more than is needed.
+- Two feedback questions said “it” and “that information”, which meant nothing alone on the printed sheet. Each has a line of help now. The questions are unchanged.
+- The tick boxes on the sheet could mean “yes” or “settled”. They are gone.
+- Safari shortens US Letter for a sheet this wide, so every summary would print on two pages there. The sheet is shorter now. This comes from WebKit's source and a simulated page size, not from Safari.
+- A sheet just too long for one page printed a blank second one. Fixed.
+- Undo ends when the page is left, and now says so.
+- Five tests were added for rules that could be broken without any test failing.
+- Open, for the owner: in the specification's table, “Fix the tool, form or information gap” and “Write the standard down” show whenever their area is flagged, even when the answers say there is no such gap. The refresher shows while “Have they ever done it correctly before?” is still Unsure.

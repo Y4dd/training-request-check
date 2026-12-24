@@ -20,8 +20,8 @@
   flex-direction: column;
   gap: calc(1.2em * var(--summary-air));
   width: 210mm;
-  min-height: 279mm;
-  padding: 12mm 14mm;
+  min-height: 270mm;
+  padding: 10mm 14mm;
   background: #fff;
   color: var(--ink);
   font-size: var(--summary-size);
@@ -30,7 +30,7 @@
 
 /* If the printer's text runs a line longer than the screen's, it uses the margin and not a second page. */
 .summary-one:not(.summary-measured) {
-  height: 279mm;
+  height: 270mm;
 }
 
 .summary-sheet h1 {
@@ -143,21 +143,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: calc(0.75em * var(--summary-air)) 2em;
-}
-
-.summary-find li {
-  position: relative;
-  padding-left: 1.7em;
-}
-
-.summary-find li::before {
-  content: '';
-  position: absolute;
-  top: 0.15em;
-  left: 0;
-  width: 1em;
-  height: 1em;
-  border: 1.5px solid;
 }
 
 /* A line to write the answer on. It is the first thing to go when space is short. */
@@ -322,8 +307,9 @@
     margin: 0 auto;
   }
 
-  /* Two pages take their top and bottom margins from the page itself. */
+  /* Two pages take their top and bottom margins from the page itself. A least height on top of those would print a blank page. */
   .summary-long {
+    min-height: 0;
     padding-block: 0;
   }
 

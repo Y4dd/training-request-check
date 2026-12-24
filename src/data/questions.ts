@@ -31,8 +31,8 @@ export const QUESTIONS: Question[] = [
   { id: 'expectations-3', area: 'expectations', flagWhen: 'no', weight: 1, text: 'Is there a written standard, example or checklist they can look at while doing it?' },
 
   { id: 'feedback-1', area: 'feedback', flagWhen: 'no', weight: 1, text: 'Do they find out how well they did it?' },
-  { id: 'feedback-2', area: 'feedback', flagWhen: 'no', weight: 1, text: 'Does that information reach them soon enough to change what they do next time?' },
-  { id: 'feedback-3', area: 'feedback', flagWhen: 'no', weight: 1, text: 'Is it about their own work, not a team or company average?' },
+  { id: 'feedback-2', area: 'feedback', flagWhen: 'no', weight: 1, text: 'Does that information reach them soon enough to change what they do next time?', help: '“That information” is what they hear about how well they did.' },
+  { id: 'feedback-3', area: 'feedback', flagWhen: 'no', weight: 1, text: 'Is it about their own work, not a team or company average?', help: '“It” here is what they hear about how well they did.' },
 
   { id: 'resources-1', area: 'resources', flagWhen: 'no', weight: 1, text: 'Do they have the tools, systems and information the task needs, in working order?' },
   { id: 'resources-2', area: 'resources', flagWhen: 'no', weight: 1, text: 'Is there enough time to do it well alongside the rest of the job?' },

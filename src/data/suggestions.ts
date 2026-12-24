@@ -23,4 +23,4 @@ export const SUGGESTIONS: Suggestion[] = [
 ]
 
 /** Shown for a flagged area when none of its suggestions fits the answers. */
-export const FALLBACK_SUGGESTION = 'Check these answers with someone who does the job before choosing a fix.'
+export const FALLBACK_SUGGESTION = 'Ask someone who does the job what gets in the way here before choosing a fix.'

@@ -29,8 +29,8 @@ const style = ({ size, air, rules }: Step) => ({
   '--summary-air': String(air),
   '--summary-rules': rules ? 'block' : 'none',
 })
-/** The shorter of US Letter and A4, in CSS pixels. */
-const PAGE_HEIGHT = 11 * 96
+/** Just over the sheet's 270 mm, in CSS pixels. US Letter is 1056 high, but Safari scales it to the sheet's width, which leaves about 1027. */
+const PAGE_HEIGHT = 1022
 
 const LONG_ANSWERS = [
   ['desired', 'What should people be doing?'],
@@ -156,7 +156,7 @@ export default function Summary({ check }: { check: Check }) {
                 </li>
               ))}
             </ol>
-            {alsoFlagged.length > 0 && <p>Also worth a look: {alsoFlagged.map((s) => `${areaName(s.area)} (${s.score} of 100)`).join(', ')}.</p>}
+            {alsoFlagged.length > 0 && <p>Also worth a look: {alsoFlagged.map((s) => `${areaName(s.area)} (${s.score} of 100${onlyUnsure(s.area, result.flagged) ? ', from open questions only' : ''})`).join(', ')}.</p>}
           </section>
         )}
 
@@ -166,7 +166,7 @@ export default function Summary({ check }: { check: Check }) {
             <ul className="summary-find" role="list">
               {open.map((q) => (
                 <li key={q.id}>
-                  <b>{areaName(q.area)}.</b> {q.text}
+                  <b>{areaName(q.area)}.</b> {q.text} {q.help}
                 </li>
               ))}
             </ul>
@@ -201,7 +201,7 @@ export default function Summary({ check }: { check: Check }) {
         ) : (
           <Notice tone="info">
             <p>
-              This needs more than one page, even in the smallest type that is easy to read. Nothing is cut. The longest answers are{' '}
+              This may need a second page, even in the smallest type that is easy to read. Nothing is cut. The longest answers are{' '}
               {longest.map(({ label, text }) => `“${label}” (${text.length} characters)`).join(' and ')}.
             </p>
             <a href={href({ screen: 'request', id })}>Shorten the answers</a>

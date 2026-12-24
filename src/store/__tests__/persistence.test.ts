@@ -102,6 +102,14 @@ describe('saving', () => {
     expect(app.seen.checks).toEqual([make('b'), make('a')])
     expect(app.remove('nope')).toBeUndefined()
   })
+
+  it('counts an edit as newer than a copy dated ahead by a fast clock', async () => {
+    put([make('a', 9)])
+    const app = await visit()
+    app.save(make('a', 2, 'Edited'))
+    app.merge([make('a', 9)])
+    expect(stored()[0]!.request.title).toBe('Edited')
+  })
 })
 
 describe('two tabs', () => {

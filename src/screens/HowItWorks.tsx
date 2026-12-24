@@ -71,7 +71,7 @@ export default function HowItWorks() {
       <h3>If they have done it before</h3>
       <p>
         If {skill} is flagged and ranks first, but the answer to “{doneBefore}” is Yes, the verdict is “{VERDICTS.partly}” and
-        not “{VERDICTS.likely}”, because know-how is probably not what is missing. The result then says so. This rule changes no
+        not “{VERDICTS.likely}”, because a full course is probably more than is needed. The result then says so. This rule changes no
         other verdict.
       </p>
 

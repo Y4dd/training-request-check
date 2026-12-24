@@ -6,7 +6,9 @@ export const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
 const text: Rule = (v) => typeof v === 'string'
-const id: Rule = (v) => text(v) && v !== ''
+const filled: Rule = (v) => typeof v === 'string' && v.trim() !== ''
+/** Ids go into addresses, and half of a surrogate pair makes encodeURIComponent throw. */
+const id: Rule = (v) => typeof v === 'string' && /^\P{Cs}+$/u.test(v)
 const optional = (rule: Rule): Rule => (v) => v === undefined || rule(v)
 
 /** Only the form toISOString writes. It rejects 30 February, and lets dates be compared as text. */
@@ -15,13 +17,13 @@ const date: Rule = (v) => typeof v === 'string' && !Number.isNaN(Date.parse(v)) 
 /* Record<keyof T, …> makes the type check fail here when a field is added to types.ts. */
 const REQUEST: Record<keyof TrainingRequest, Rule> = {
   id,
-  title: text,
+  title: filled,
   requester: optional(text),
   requesterRole: optional(text),
-  affectedRole: text,
-  headcount: optional((v) => Number.isInteger(v) && (v as number) >= 0),
-  desired: text,
-  current: text,
+  affectedRole: filled,
+  headcount: optional((v) => Number.isSafeInteger(v) && (v as number) >= 0),
+  desired: filled,
+  current: filled,
   evidence: optional(text),
   cost: optional(text),
   tried: optional(text),

@@ -26,9 +26,9 @@ export async function exportFile(page: Page): Promise<{ checks: { request: { id:
 }
 
 /** A request with as much on the summary as one can reasonably hold: long answers, three top areas, eight Unsure. */
-export function heavyFile(): string {
+export function heavyFile(length = 500): string {
   const long = (opening: string) =>
-    `${opening} ${'The night shift handles returns differently from the day shift and nobody has written it down. '.repeat(8)}`.slice(0, 500)
+    `${opening} ${'The night shift handles returns differently from the day shift and nobody has written it down. '.repeat(8)}`.slice(0, length)
   const at = '2026-12-01T09:00:00.000Z'
   const answers = (area: string, ...values: string[]) => values.map((value, i) => ({ questionId: `${area}-${i + 1}`, value }))
   return JSON.stringify({

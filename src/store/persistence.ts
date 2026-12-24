@@ -138,6 +138,10 @@ export function useChecks(): { checks: Check[]; problem: StoreProblem | null } {
 
 /** Adds or replaces one check. False when it could not be saved. */
 export function saveCheck(check: Check): boolean {
+  // A copy from a computer with a fast clock may be dated ahead. The edit made now must still count as the newer one.
+  const before = current().checks.find((c) => c.request.id === check.request.id)?.request.updatedAt
+  if (before && before > check.request.updatedAt)
+    check = { ...check, request: { ...check.request, updatedAt: new Date(Date.parse(before) + 1).toISOString() } }
   return write(byId([check]), true) === 'saved'
 }
 

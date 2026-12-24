@@ -223,7 +223,9 @@ function Why({ score: { area, score, flagged: isFlagged }, result, answers, page
           )
         })}
       </ul>
-      <a href={page}>Change these answers</a>
+      <a href={page}>
+        Change these answers<span className="vh">: {areaName(area)}</span>
+      </a>
     </details>
   )
 }

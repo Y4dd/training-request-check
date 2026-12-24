@@ -71,6 +71,8 @@ describe('parseImport', () => {
     ['a required field missing', (c) => delete c.request.desired],
     ['a required field of the wrong kind', (c) => (c.request.affectedRole = 7)],
     ['an empty id', (c) => (c.request.id = '')],
+    ['an id that cannot be part of an address', (c) => (c.request.id = '\ud800')],
+    ['a required field left blank', (c) => (c.request.desired = ' ')],
     ['an optional field of the wrong kind', (c) => (c.request.cost = null)],
     ['a negative headcount', (c) => (c.request.headcount = -1)],
     ['a headcount with a fraction', (c) => (c.request.headcount = 2.5)],
@@ -91,7 +93,7 @@ describe('parseImport', () => {
   })
 
   it('gives the position when the title cannot be read', () => {
-    for (const change of [(c: any) => delete c.request.title, (c: any) => delete c.request])
+    for (const change of [(c: any) => delete c.request.title, (c: any) => (c.request.title = ' '), (c: any) => delete c.request])
       expect(damaged(change)).toEqual({ ok: false, reason: expect.stringContaining('number 2 ') })
   })
 
