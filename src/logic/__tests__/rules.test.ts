@@ -84,6 +84,31 @@ describe('the reason beside the verdict', () => {
     expect(why({ flag: idsIn('consequences') })).toContain('looking first at Consequences.')
   })
 
+  it('recommends training only when they are known never to have done it, and then the advice agrees', () => {
+    const train = SUGGESTIONS.find((s) => s.id === 'skill-train')!.text
+    const states = ['flag', 'unsure', 'blank', 'clean'] as const
+    let recommended = 0
+    for (const one of states) for (const two of states) for (const three of states) {
+      const given = { flag: [] as string[], unsure: [] as string[], blank: [] as string[], clean: [] as string[] }
+      given[one].push('skill-1')
+      given[two].push('skill-2')
+      given[three].push('skill-3')
+      const result = evaluate(answersWith(given))
+      if (!explainVerdict(result).includes('reasonable place to start')) continue
+      recommended++
+      expect(one).toBe('flag')
+      expect(suggestFor('skill', result)).toContain(train)
+    }
+    expect(recommended).toBeGreaterThan(0)
+  })
+
+  it('says so when it is not known whether they have done it before', () => {
+    const open = 'Skill ranks first, but it is not yet known whether they have ever done this correctly. Settle that before building a course.'
+    expect(why({ flag: ['skill-3'], unsure: ['skill-1'] })).toBe(open)
+    expect(why({ flag: ['skill-2'], blank: ['skill-1'] })).toBe(open)
+    expect(why({ flag: ['skill-1'] })).toContain('reasonable place to start')
+  })
+
   it('never calls an area a cause when only Unsure answers flag it', () => {
     expect(why({ unsure: idsIn('feedback') })).toBe(
       'Little in the answers points to a lack of know-how. Feedback is flagged only because its questions are still open, so settle those first.',

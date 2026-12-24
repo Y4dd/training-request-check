@@ -1,5 +1,5 @@
 import type { Area, Result } from '../types'
-import { AREAS } from '../data/questions'
+import { AREAS, DONE_BEFORE_ID } from '../data/questions'
 import { onlyUnsure, topAreas } from './suggest'
 import { MAX_UNANSWERED } from './verdict'
 
@@ -27,6 +27,9 @@ export function explainVerdict(result: Result): string {
     case 'likely':
       if (onlyUnsure('skill', result.flagged)) {
         return `${name('skill')} ranks first, but only because its questions are still open. Settle those before building a course.`
+      }
+      if ([...result.findOut, ...result.unanswered].includes(DONE_BEFORE_ID)) {
+        return `${name('skill')} ranks first, but it is not yet known whether they have ever done this correctly. Settle that before building a course.`
       }
       return `${name('skill')} ranks first, so people may not know how to do this well enough. Training or practice is a reasonable place to start.`
     case 'partly': {

@@ -41,6 +41,15 @@ Builds [docs/specification.md](docs/specification.md). One supervisor owns the p
 
 **Left out on purpose:** manual verdict override, sorting and search on Home, and everything under “Later versions”.
 
+## Open questions
+
+For the owner. None of them blocks other work.
+
+- Should “Training may be part of it” also say when it is not known whether they have ever done the task correctly? With another area ranked first and skill-1 open, it says training may help while the only advice under Skill is to ask someone first. Recommended: yes, add that this has to be settled first. Blocks: nothing.
+- Should “not enough time” (resources-2) and “people don't know what good looks like” (expectations-1) each get a suggestion of their own? Flagged alone, they show only the general line. Recommended: yes, one line each, such as “Agree what can be dropped or moved to make time for it” and “Go through one good example with them”. Blocks: nothing.
+- Should the Feedback and Consequences suggestions also show only when the answers support them? Today Consequences can advise removing the gain from a shortcut when the answers name no such gain, and both areas give definite fixes when every answer there is Unsure. Recommended: yes, by the same rule as gap 19. Blocks: nothing.
+- Should a summary with 600 characters in each long answer fit on one US Letter page again? It did until the sheet was shortened for Safari. In Chrome 545 now fits and 560 does not. A4 still fits 600. Recommended: yes, restore it. Blocks: nothing.
+
 ## Rules for every lane
 
 - Edit only your own files. Never run a git command that writes. Never edit `package.json`, the lockfile, `src/types.ts`, `src/data/`, `src/routes.ts`, `src/styles/tokens.css` or `src/styles/base.css`: ask the supervisor.
@@ -147,7 +156,4 @@ Written as the work went on. The repository starts from one commit, so this is t
 - Undo ends when the page is left, and now says so.
 - Five tests were added for rules that could be broken without any test failing.
 - Three suggestions could contradict the answers. The owner decided that each shows only when the answers support it. Gap 19. An agent that had not written the change checked every combination of answers within each area and found no mismatch.
-- Open, for the owner, from that review:
-  - With skill-1 Unsure or blank, the verdict can still say that training is a reasonable place to start, while the only advice under Skill is to ask someone before choosing a fix.
-  - Too little time (resources-2) or not knowing what good looks like (expectations-1), flagged alone, now gets only the general line. Each could have a suggestion of its own.
-  - Consequences can advise removing the gain from a shortcut when the answers name no such gain, and both Feedback and Consequences give definite fixes when every answer there is Unsure.
+- With skill-1 Unsure or blank, the verdict's reason still called training a reasonable place to start, while the only advice under Skill was to ask someone before choosing a fix. The owner asked for a fix. The reason now says that whether they have ever done it correctly has to be settled before a course is built. The verdict itself is unchanged.
