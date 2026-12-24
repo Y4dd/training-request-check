@@ -15,13 +15,18 @@ export function onlyUnsure(area: Area, flagged: string[]): boolean {
   return !QUESTIONS.some((q) => q.area === area && flagged.includes(q.id))
 }
 
-/** The suggestions that fit the flagged questions. Never empty: falls back to FALLBACK_SUGGESTION. */
-export function suggestFor(area: Area, flagged: string[], suggestions: Suggestion[] = SUGGESTIONS): string[] {
+/** The suggestions that the answers support. Never empty: falls back to FALLBACK_SUGGESTION. */
+export function suggestFor(
+  area: Area,
+  { flagged, findOut, unanswered }: Pick<Result, 'flagged' | 'findOut' | 'unanswered'>,
+  suggestions: Suggestion[] = SUGGESTIONS,
+): string[] {
+  const notRuledOut = [...flagged, ...findOut, ...unanswered]
   const fits = suggestions.filter(
     (s) =>
       s.area === area &&
       (!s.onlyWhen || flagged.includes(s.onlyWhen)) &&
-      !(s.unless && flagged.includes(s.unless)),
+      !(s.unless && notRuledOut.includes(s.unless)),
   )
   return fits.length ? fits.map((s) => s.text) : [FALLBACK_SUGGESTION]
 }

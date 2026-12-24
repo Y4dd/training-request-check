@@ -15,7 +15,7 @@ When a manager asks for a course, this helps the person who would build it check
 3. You get a verdict, the areas to look at first, things to try, and a list of what you still have to find out.
 4. You print a summary for the manager, or save it as a PDF. It fits on one page unless the answers are very long.
 
-<img src="docs/images/summary.png" width="420" alt="The summary sheet for the same request. From top to bottom: who asked and who does the task, the verdict, two things to try for each of the three flagged areas, one question still to find out with a line to write on, and the request in the manager’s terms.">
+<img src="docs/images/summary.png" width="420" alt="The summary sheet for the same request. From top to bottom: who asked and who does the task, the verdict, what to try for each of the three flagged areas, one question still to find out with a line to write on, and the request in the manager’s terms.">
 
 ## How a result is worked out
 
@@ -58,7 +58,7 @@ Clearing the browser’s data deletes the requests, and Safari may do so by itse
 
 ## Change the questions
 
-Edit `src/data/questions.ts` and `src/data/suggestions.ts`. The pages, the scoring and “How it works” follow. Raise the version, and add the change to `CHANGES` with its reason. To add a question:
+Edit `src/data/questions.ts` and `src/data/suggestions.ts`. The pages, the scoring and “How it works” follow. When a question, its weight or the answer that flags it changes, raise the version and add the change to `CHANGES` with its reason. A change to a suggestion alone does not need that. To add a question:
 
 ```ts
 // src/data/questions.ts

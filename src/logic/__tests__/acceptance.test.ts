@@ -77,7 +77,7 @@ describe('acceptance tests', () => {
 
   it('9: resources-3 flagged', () => {
     const step = SUGGESTIONS.find((s) => s.id === 'resources-step')!.text
-    const suggested = (flag: string[]) => suggestFor('resources', evaluate(answersWith({ flag })).flagged)
+    const suggested = (flag: string[]) => suggestFor('resources', evaluate(answersWith({ flag })))
     expect(suggested(['resources-3'])).toContain(step)
     expect(suggested(['resources-1', 'resources-2'])).not.toContain(step)
   })

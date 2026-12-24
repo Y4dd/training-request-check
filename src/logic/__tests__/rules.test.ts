@@ -38,10 +38,11 @@ describe('plan gaps', () => {
   })
 
   it('5: a flagged area with no matching suggestion gets the fallback', () => {
-    for (const flagged of [['skill-2'], ['capacity-1'], []]) {
-      const area = flagged[0] === 'capacity-1' ? 'capacity' : 'skill'
-      expect(suggestFor(area, flagged)).toEqual([FALLBACK_SUGGESTION])
+    for (const id of ['skill-2', 'capacity-1', 'expectations-1', 'resources-2']) {
+      const area = QUESTIONS.find((q) => q.id === id)!.area
+      expect(suggestFor(area, evaluate(answersWith({ flag: [id] }))), id).toEqual([FALLBACK_SUGGESTION])
     }
+    expect(suggestFor('skill', evaluate(answersWith({ unsure: idsIn('skill') })))).toEqual([FALLBACK_SUGGESTION])
   })
 
   it('6: the caution counts the Unsure answers', () => {
@@ -99,10 +100,6 @@ describe('rules nothing else pins', () => {
     expect(result.scores.find((s) => s.area === 'skill')?.score).toBe(50)
   })
 
-  it('hides the refresher when they have never done it', () => {
-    expect(suggestFor('skill', ['skill-1', 'skill-3'])).toEqual([SUGGESTIONS.find((s) => s.id === 'skill-train')!.text])
-  })
-
   it('is unlikely when skill ranks first below the flag line', () => {
     const result = evaluate(answersWith({ unsure: ['skill-2'] }))
     expect(result.scores[0]?.area).toBe('skill')
@@ -111,6 +108,34 @@ describe('rules nothing else pins', () => {
 
   it('does not downgrade when "done before" is blank', () => {
     expect(evaluate(answersWith({ flag: ['skill-2', 'skill-3'], blank: ['skill-1'] })).verdict).toBe('likely')
+  })
+})
+
+describe('advice the answers do not support stays off', () => {
+  const shows = (id: string, given: Parameters<typeof answersWith>[0]) => {
+    const { area, text } = SUGGESTIONS.find((s) => s.id === id)!
+    const result = evaluate(answersWith(given))
+    expect(result.scores.find((s) => s.area === area)?.flagged).toBe(true)
+    return suggestFor(area, result).includes(text)
+  }
+
+  // The second question keeps the area flagged, whatever the first one says.
+  it.each([
+    ['resources-gap', 'resources-1', 'resources-3'],
+    ['expectations-standard', 'expectations-3', 'expectations-1'],
+  ])('%s needs %s to be flagged', (id, question, other) => {
+    expect(shows(id, { flag: [question] })).toBe(true)
+    expect(shows(id, { flag: [other] })).toBe(false)
+    expect(shows(id, { flag: [other], unsure: [question] })).toBe(false)
+    expect(shows(id, { flag: [other], blank: [question] })).toBe(false)
+  })
+
+  it('the refresher needs a Yes to "done it before"', () => {
+    expect(shows('skill-refresh', { flag: ['skill-3'] })).toBe(true)
+    expect(shows('skill-refresh', { flag: ['skill-3', 'skill-1'] })).toBe(false)
+    expect(shows('skill-refresh', { flag: ['skill-3'], unsure: ['skill-1'] })).toBe(false)
+    expect(shows('skill-refresh', { flag: ['skill-3'], blank: ['skill-1'] })).toBe(false)
+    expect(suggestFor('skill', evaluate(answersWith({ flag: ['skill-3', 'skill-1'] })))).toEqual([SUGGESTIONS.find((s) => s.id === 'skill-train')!.text])
   })
 })
 

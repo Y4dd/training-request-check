@@ -15,7 +15,7 @@ function run(id: string) {
   return {
     result,
     ranking: result.scores.map((s) => [s.area, s.score, s.flagged]),
-    suggestions: topAreas(result).map((s): [Area, string[]] => [s.area, suggestFor(s.area, result.flagged)]),
+    suggestions: topAreas(result).map((s): [Area, string[]] => [s.area, suggestFor(s.area, result)]),
   }
 }
 
@@ -34,7 +34,7 @@ describe('sample requests', () => {
     expect(suggestions).toEqual([
       ['consequences', [text('consequences-shortcut'), text('consequences-notice')]],
       ['feedback', [text('feedback-own'), text('feedback-count')]],
-      ['resources', [text('resources-gap'), text('resources-step')]],
+      ['resources', [text('resources-step')]],
     ])
     expect(result.findOut).toEqual(['feedback-3'])
   })

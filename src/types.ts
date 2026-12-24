@@ -26,7 +26,7 @@ export interface Suggestion {
   text: string
   /** Shown only when this question is flagged. */
   onlyWhen?: string
-  /** Hidden when this question is flagged. */
+  /** Hidden when this question is flagged, and until it is settled: an Unsure or blank answer hides it too. */
   unless?: string
 }
 

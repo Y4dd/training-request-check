@@ -149,7 +149,7 @@ export default function Summary({ check }: { check: Check }) {
                   </div>
                   <ul>
                     {onlyUnsure(area, result.flagged) && <li>First find out: this score comes only from questions that are still open.</li>}
-                    {suggestFor(area, result.flagged).map((text) => (
+                    {suggestFor(area, result).map((text) => (
                       <li key={text}>{text}</li>
                     ))}
                   </ul>

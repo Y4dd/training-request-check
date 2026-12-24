@@ -17,11 +17,11 @@ Builds [docs/specification.md](docs/specification.md). One supervisor owns the p
 
 | # | Gap | Decision |
 | --- | --- | --- |
-| 1 | `onlyWhen` cannot say “skill-3 is flagged and skill-1 is not” | Add `unless?: string` to `Suggestion`: hidden when that question is flagged |
+| 1 | `onlyWhen` cannot say “skill-3 is flagged and skill-1 is not” | Add `unless?: string` to `Suggestion`: hidden when that question is flagged, and since gap 19 until it is settled |
 | 2 | “Fewer than 15 of 18” breaks when a question is added (acceptance test 10) | `MAX_UNANSWERED = 3`. Same result at 18 questions; no screen or rule may contain 18, 15, 6 or 3 as a count |
 | 3 | `Result` has nowhere to say the verdict was downgraded (test 4) | Add `downgraded: boolean` and `flagged: string[]` (question ids) |
 | 4 | `AreaScore.score` is a number, but an unanswered area has no score | Leave the area out of `scores`; list it in `unansweredAreas` |
-| 5 | A flagged area can have no matching suggestion (only skill-2 or only capacity-1 flagged, or Unsure answers alone) | One fallback line, kept in the data file: check the answers with someone who does the job |
+| 5 | A flagged area can have no matching suggestion (such as only skill-2 or only capacity-1 flagged, or Unsure answers alone) | One fallback line, kept in the data file: check the answers with someone who does the job |
 | 6 | Eighteen Unsure answers count as answered, and give “may be part of it” from no knowledge at all | Keep the rule. Beside every verdict, say how many answers are Unsure and that settling them could change it |
 | 7 | No area flagged gives “unlikely” with nothing to suggest | The result says no cause stands out and to recheck the gap itself |
 | 8 | “Fits one page” against unlimited free text | Text steps down to a readable minimum. If it still runs over, the screen says so and names the longest answers. Nothing is ever cut silently |
@@ -35,6 +35,7 @@ Builds [docs/specification.md](docs/specification.md). One supervisor owns the p
 | 16 | “Keep the question set and scoring visible in the product” has no screen | A “How it works” page, generated from the data and constants |
 | 17 | A saved check may predate the current question set | Unknown answers are ignored, new questions show as unanswered, and the result says which version it was answered with |
 | 18 | A score of 29.6 would show as 30 yet not be flagged | Round once. The flag, the ranking and the screen all use the rounded number |
+| 19 | The suggestions table gives advice the answers can contradict: a tool gap when the tools are fine, writing a standard that exists, a refresher before anyone knows they have done the task | Decided by the owner after release. “Fix the tool, form or information gap” needs resources-1 flagged, “Write the standard down” needs expectations-3 flagged, and the refresher needs a Yes to skill-1. Scores and verdicts are unchanged, so the question set stays at version 0.1. The Feedback and Consequences lines still show whenever their area is flagged |
 
 **Not doable here:** the review by a subject-matter expert and the revision against primary literature. The product and README call the question set a draft, version 0.1.
 
@@ -145,4 +146,8 @@ Written as the work went on. The repository starts from one commit, so this is t
 - A sheet just too long for one page printed a blank second one. Fixed.
 - Undo ends when the page is left, and now says so.
 - Five tests were added for rules that could be broken without any test failing.
-- Open, for the owner: in the specification's table, “Fix the tool, form or information gap” and “Write the standard down” show whenever their area is flagged, even when the answers say there is no such gap. The refresher shows while “Have they ever done it correctly before?” is still Unsure.
+- Three suggestions could contradict the answers. The owner decided that each shows only when the answers support it. Gap 19. An agent that had not written the change checked every combination of answers within each area and found no mismatch.
+- Open, for the owner, from that review:
+  - With skill-1 Unsure or blank, the verdict can still say that training is a reasonable place to start, while the only advice under Skill is to ask someone before choosing a fix.
+  - Too little time (resources-2) or not knowing what good looks like (expectations-1), flagged alone, now gets only the general line. Each could have a suggestion of its own.
+  - Consequences can advise removing the gain from a shortcut when the answers name no such gain, and both Feedback and Consequences give definite fixes when every answer there is Unsure.

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { loadSamples } from './helpers'
 
-/* The specification's table and worked example, written out. */
+/* The specification's table and worked example, written out, with the change in PLAN.md, gap 19. */
 
 const SUGGESTION = {
   standard: 'Write the standard down, with one example of good work.',
@@ -30,7 +30,7 @@ const SAMPLES: { title: string; verdict: string; ranking: Row[]; suggestions: st
       ['Skill', 0, false],
       ['Capacity', 0, false],
     ],
-    suggestions: [SUGGESTION.shortcut, SUGGESTION.notice, SUGGESTION.ownResult, SUGGESTION.count, SUGGESTION.gap, SUGGESTION.step],
+    suggestions: [SUGGESTION.shortcut, SUGGESTION.notice, SUGGESTION.ownResult, SUGGESTION.count, SUGGESTION.step],
   },
   {
     title: 'New returns clerks process refunds wrongly',

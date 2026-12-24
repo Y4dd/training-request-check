@@ -86,7 +86,7 @@ export default function Result({ check }: { check: Check }) {
                     <h3>{areaName(area)}</h3>
                     <ul>
                       {onlyUnsure(area, result.flagged) && <li>First find out: this score comes from Unsure answers alone.</li>}
-                      {suggestFor(area, result.flagged).map((text) => (
+                      {suggestFor(area, result).map((text) => (
                         <li key={text}>{text}</li>
                       ))}
                     </ul>
