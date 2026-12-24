@@ -11,7 +11,7 @@ Builds [docs/specification.md](docs/specification.md). One supervisor owns the p
 | 2 | Every screen | done |
 | 3 | End-to-end tests, keyboard, print, narrow screens, README | done |
 | 4 | Cross-critique: each lane reviews another lane's screens | done |
-| 5 | Publish: GitHub, Pages, live check | not started |
+| 5 | Publish: GitHub, Pages, live check | done |
 
 ## Gaps found in the specification, and what we do
 
@@ -128,3 +128,7 @@ Written as the work went on. The repository starts from one commit, so this is t
 - Samples looked like real records once loaded. The list, the result and the sheet say they are samples.
 - Suggested and not done: ignoring the second click of a double-click everywhere. It would also swallow quick, meant clicks, and nothing is lost without it.
 - Not checked: Firefox, Safari, a real phone, a screen reader and a real Windows contrast theme. Contrast themes were emulated, and an automated audit of every screen found no violations.
+
+**Phase 5**
+
+- The same checks passed on GitHub before the first deploy. The live site was then driven in Chrome: the samples show their three verdicts, a summary prints on one page, and there were no errors and no requests to other hosts.
