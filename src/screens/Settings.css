@@ -1,0 +1,18 @@
+.Settings > h2 {
+  margin-top: var(--s6);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line-strong);
+}
+
+.Settings > p,
+.Settings > h2 + p {
+  margin-top: var(--s3);
+}
+
+.Settings > h2 + p {
+  margin-bottom: var(--s4);
+}
+
+.Settings p[role='status']:empty {
+  margin: 0;
+}

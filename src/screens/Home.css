@@ -1,0 +1,127 @@
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+
+.home-list {
+  margin-top: var(--s5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.home-row {
+  display: grid;
+  grid-template: 'icon what verdict date delete' / 2.25rem 1fr 15rem 7rem auto;
+  align-items: center;
+  gap: var(--s1) var(--s4);
+  padding: var(--s4) var(--s5);
+}
+
+.home-row + .home-row {
+  border-top: 1px solid var(--line);
+}
+
+.home-what {
+  grid-area: what;
+}
+
+.home-what a {
+  font-size: var(--text-l);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.home-verdict {
+  grid-area: verdict;
+}
+
+.home-verdict p:first-child {
+  font-weight: 650;
+}
+
+.home-date {
+  grid-area: date;
+}
+
+.home-delete {
+  grid-area: delete;
+  min-height: 2.75rem;
+  color: var(--ink-2);
+}
+
+.home-delete:hover {
+  color: var(--bad);
+}
+
+.home-undo {
+  grid-template: 'what delete' / 1fr auto;
+  background: var(--surface-2);
+}
+
+/* The front door. */
+.home-empty {
+  display: grid;
+  gap: var(--s6) var(--s7);
+}
+
+.home-empty h1 {
+  font-size: 2.75rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.home-lead {
+  max-width: 34rem;
+  margin-top: var(--s4);
+  font-size: var(--text-l);
+}
+
+.home-empty .home-actions {
+  margin: var(--s5) 0;
+}
+
+.home-empty .muted {
+  max-width: 34rem;
+}
+
+.home-empty figcaption {
+  margin-bottom: var(--s3);
+}
+
+@media (min-width: 60rem) {
+  .home-empty {
+    grid-template-columns: 5fr 6fr;
+    padding-top: var(--s7);
+  }
+
+  .home-empty h1 {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .home-row {
+    grid-template: 'icon what what' 'icon verdict verdict' 'icon date delete' / 2.25rem 1fr auto;
+    align-items: start;
+    column-gap: var(--s3);
+    padding: var(--s4);
+  }
+
+  .home-date,
+  .home-delete {
+    align-self: center;
+  }
+
+  .home-undo {
+    grid-template: 'what delete' / 1fr auto;
+    align-items: center;
+  }
+
+  .home-empty h1 {
+    font-size: var(--text-2xl);
+  }
+}

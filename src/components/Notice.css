@@ -1,0 +1,26 @@
+.notice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s3);
+  padding: var(--s4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.notice-bad {
+  border-color: var(--bad);
+  background: var(--bad-ground);
+}
+
+.notice-bad svg {
+  color: var(--bad);
+}
+
+.notice-text {
+  display: grid;
+  justify-items: start;
+  gap: var(--s2);
+  max-width: 65ch;
+  overflow-wrap: anywhere;
+}

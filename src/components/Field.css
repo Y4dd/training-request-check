@@ -1,0 +1,33 @@
+.field {
+  display: grid;
+  gap: var(--s1);
+}
+
+.field label {
+  justify-self: start;
+  font-weight: 650;
+}
+
+.field-optional {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.field-hint,
+.field-error {
+  max-width: 65ch;
+  font-size: var(--text-s);
+}
+
+.field-hint {
+  color: var(--ink-2);
+}
+
+.field-error {
+  color: var(--bad);
+  font-weight: 650;
+}
+
+.field :is(input, textarea) {
+  margin-top: var(--s1);
+}

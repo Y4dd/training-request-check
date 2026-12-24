@@ -1,0 +1,56 @@
+.request-form .notice {
+  margin-top: var(--s4);
+}
+
+.request-form fieldset {
+  display: grid;
+  gap: var(--s5);
+  padding: var(--s5) 0 var(--s6);
+}
+
+.request-form fieldset + fieldset {
+  border-top: 1px solid var(--line);
+}
+
+.request-form legend {
+  float: left;
+  padding: 0;
+  font-size: var(--text-l);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.request-form-pair {
+  display: grid;
+  gap: var(--s5);
+}
+
+.request-form-stopped {
+  margin-bottom: var(--s3);
+}
+
+@media (min-width: 40rem) {
+  .request-form-pair {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 0;
+  }
+
+  .request-form-people {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  /* Side by side, label, hint, error and box each share a row, so the boxes start level whatever is above them. */
+  .request-form-pair .field {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: var(--s1);
+  }
+
+  .request-form-pair .field-error {
+    grid-row: 3;
+  }
+
+  .request-form-pair :is(input, textarea) {
+    grid-row: 4;
+  }
+}

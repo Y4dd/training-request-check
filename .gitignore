@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+.claude/
+.impeccable/
+# The first copy of the specification. docs/specification.md is the one that counts.
+/Training-request check specification.md

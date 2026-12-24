@@ -1,0 +1,113 @@
+.answer-choice legend {
+  padding: 0;
+  font-size: var(--text-l);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.answer-choice-help {
+  max-width: 65ch;
+  margin-top: var(--s1);
+  color: var(--ink-2);
+}
+
+.answer-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s5);
+  margin-top: var(--s3);
+}
+
+.answer-choice-options {
+  display: grid;
+  flex: 1 1 20rem;
+  max-width: 30rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s2);
+}
+
+.answer-choice-options label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 3.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.answer-choice-options label:hover {
+  border-color: var(--ink);
+  background: var(--surface-2);
+}
+
+.answer-choice-options label:has(:checked) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.answer-choice-options label:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* A native radio, drawn as a ring that becomes a check mark. */
+.answer-choice-options input {
+  flex: none;
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  outline: none;
+  cursor: inherit;
+}
+
+.answer-choice-options input:checked {
+  border: 0;
+  border-radius: 0;
+  background: currentColor;
+  forced-color-adjust: none;
+  clip-path: polygon(0 52%, 14% 38%, 38% 62%, 86% 12%, 100% 26%, 38% 90%);
+}
+
+/* A Windows contrast theme drops the fill, so the chosen answer takes the theme's own "selected" colors. */
+@media (forced-colors: active) {
+  .answer-choice-options label:has(:checked) {
+    forced-color-adjust: none;
+    border-color: SelectedItemText;
+    background: SelectedItem;
+    color: SelectedItemText;
+  }
+}
+
+.answer-choice-more {
+  display: grid;
+  /* One width for every label, so neither button moves or wraps when "Clear answer" gets longer. */
+  grid-template-columns: 10rem 5.5rem;
+  gap: var(--s4);
+}
+
+.answer-choice-more button {
+  /* Beats the browser's display: none for [hidden], so the space stays. */
+  display: block;
+  min-height: 2.75rem;
+  color: var(--ink-2);
+  text-align: left;
+}
+
+.answer-choice-more button:hover {
+  color: var(--ink);
+}
+
+.answer-choice-more [hidden] {
+  visibility: hidden;
+}

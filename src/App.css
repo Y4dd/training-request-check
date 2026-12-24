@@ -1,0 +1,125 @@
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: var(--s2);
+  left: var(--s2);
+  padding: var(--s2) var(--s4);
+  border-radius: var(--radius);
+  background: var(--go);
+  color: var(--on-go);
+  font-weight: 650;
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.shell-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--s5);
+  width: min(100% - 2rem, 66rem);
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) 0;
+  font-size: var(--text-l);
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.shell nav :is(a, span) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.shell nav a:hover {
+  color: var(--ink);
+}
+
+.shell-in nav {
+  display: flex;
+  gap: var(--s5);
+}
+
+.shell nav [aria-current] {
+  color: var(--ink);
+  font-weight: 650;
+  box-shadow: inset 0 -4px var(--go);
+}
+
+.steps {
+  background: var(--sign-2);
+}
+
+.steps ol {
+  display: flex;
+  width: min(100% - 2rem, 66rem);
+  margin: 0 auto;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+}
+
+.steps li + li::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 var(--s4) 0 calc(var(--s4) - 0.25rem);
+  border: solid var(--ink-2);
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
+}
+
+.store-notice {
+  width: min(100% - 2rem, 66rem);
+  margin: 0 auto;
+}
+
+.store-notice:not(:empty) {
+  padding-top: var(--s5);
+}
+
+@media (max-width: 30rem) {
+  .brand {
+    font-size: var(--text-m);
+  }
+
+  .steps li + li::before {
+    margin: 0 var(--s2) 0 var(--s1);
+  }
+
+  /* Four steps fit one line at 320 px, and a name never breaks in two. */
+  .steps :is(a, span) {
+    font-size: var(--text-s);
+    overflow-wrap: normal;
+  }
+}
+
+/* A contrast theme drops shadows, and with them the mark for the current place. */
+@media (forced-colors: active) {
+  .shell nav [aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+  }
+}
+
+@media print {
+  .shell,
+  .skip,
+  .store-notice {
+    display: none;
+  }
+}

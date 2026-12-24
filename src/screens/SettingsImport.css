@@ -1,0 +1,12 @@
+.SettingsImport input:focus-visible + label {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.SettingsImport p:not(:empty) {
+  margin-top: var(--s3);
+}
+
+.SettingsImport-bad {
+  color: var(--bad);
+}

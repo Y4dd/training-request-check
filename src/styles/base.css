@@ -1,0 +1,239 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font);
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--ground);
+  -webkit-text-size-adjust: 100%;
+  accent-color: var(--ink);
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--go);
+  color: var(--on-go);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: var(--text-2xl);
+  font-weight: 750;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: var(--text-l);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--text-m);
+  font-weight: 700;
+}
+
+/* A heading takes focus when a screen opens. It is not a control, so it shows no ring. */
+h1:focus {
+  outline: none;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* What a person typed keeps its line breaks. */
+.typed {
+  white-space: pre-wrap;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+input:not([type='radio'], [type='checkbox'], [type='file']),
+textarea {
+  width: 100%;
+  padding: 0.625rem var(--s3);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  caret-color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+  field-sizing: content;
+  min-height: 5.5rem;
+}
+
+:is(input, textarea)::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+:is(input, textarea)[aria-invalid='true'] {
+  border-color: var(--bad);
+  box-shadow: inset 0 0 0 1px var(--bad);
+}
+
+/* Buttons and links that look like them. One .btn-go on a screen: the next step. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 2.75rem;
+  padding: var(--s2) var(--s4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.btn:hover {
+  background: var(--surface-2);
+  border-color: var(--ink);
+}
+
+.btn:active {
+  translate: 0 1px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-go {
+  background: var(--go);
+  border-color: var(--go);
+  color: var(--on-go);
+}
+
+.btn-go:hover {
+  background: var(--go-hover);
+  border-color: var(--go-hover);
+}
+
+.btn-bad {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+/* A button that reads as a link. */
+.btn-link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.small {
+  font-size: var(--text-s);
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The width every screen shares. .page-text is for forms and reading. */
+.page {
+  width: min(100% - 2rem, 66rem);
+  margin: 0 auto;
+  padding: var(--s6) 0 var(--s8);
+}
+
+.page-text {
+  width: min(100% - 2rem, 44rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

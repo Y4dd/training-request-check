@@ -1,0 +1,151 @@
+.area-bar {
+  display: grid;
+  grid-template: 'rank tile text track score' / 0.75rem 2.75rem 10rem 1fr 3.75rem;
+  align-items: center;
+  column-gap: var(--s4);
+  padding: var(--s1) 0;
+  color: var(--ink-2);
+}
+
+.area-bar-rank {
+  grid-area: rank;
+  font-size: var(--text-l);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.area-bar-tile {
+  grid-area: tile;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+.area-bar-text {
+  grid-area: text;
+  display: grid;
+  line-height: 1.25;
+}
+
+.area-bar-name {
+  font-size: var(--text-l);
+  font-weight: 700;
+}
+
+/* The whole row takes the click. */
+.area-bar-name button {
+  font-weight: inherit;
+  text-align: left;
+  text-decoration-thickness: 1px;
+}
+
+.area-bar-name button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.area-bar:has(button) {
+  position: relative;
+}
+
+.area-bar:has(button:hover) .area-bar-name button {
+  text-decoration-thickness: 3px;
+}
+
+.area-bar-state {
+  font-size: var(--text-s);
+}
+
+.area-bar-track {
+  grid-area: track;
+  position: relative;
+  height: 1.25rem;
+  background: var(--surface-2);
+  /* The name's button covers the row, and this sits on top of it. */
+  pointer-events: none;
+}
+
+/* The score from which an area is flagged. */
+.area-bar:not(.area-bar-blank) .area-bar-track::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--flag-at);
+  width: 2px;
+  background: var(--area-bar-mark, var(--ink-2));
+}
+
+/* At 0 the bar is a mark at the start of the scale, so the row reads as measured and not as missing. */
+.area-bar-fill {
+  display: block;
+  min-width: 4px;
+  height: 100%;
+  background: var(--line-strong);
+}
+
+.area-bar-score {
+  grid-area: score;
+  font-size: var(--text-s);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.area-bar-score b {
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
+.area-bar-flagged {
+  --area-bar-mark: var(--sign);
+  color: var(--go);
+}
+
+.area-bar-flagged .area-bar-tile {
+  background: var(--go);
+  color: var(--on-go);
+}
+
+.area-bar-flagged .area-bar-fill {
+  background: var(--go);
+}
+
+.area-bar-blank :is(.area-bar-tile, .area-bar-track) {
+  background: none;
+  border: 1px dashed var(--line-strong);
+}
+
+/* The sign is the container, so this follows the sign's width and not the window's. */
+@container (max-width: 36rem) {
+  .area-bar {
+    grid-template: 'rank tile text score' 'track track track track' / 0.75rem 2.5rem 1fr auto;
+    gap: var(--s2);
+    padding: var(--s3) 0;
+  }
+
+  .area-bar-text {
+    padding-left: var(--s1);
+  }
+
+  .area-bar-name {
+    font-size: var(--text-m);
+  }
+
+  .area-bar-track {
+    height: 0.75rem;
+  }
+}
+
+/* A chosen color scheme such as Windows contrast themes removes backgrounds. The bars are the message, so they stay. */
+@media (forced-colors: active) {
+  .area-bar-track {
+    outline: 1px solid;
+  }
+
+  .area-bar-fill {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

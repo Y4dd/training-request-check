@@ -1,0 +1,83 @@
+.HowItWorks h2 {
+  font-size: var(--text-xl);
+  margin-top: var(--s7);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line-strong);
+}
+
+.HowItWorks h3 {
+  margin-top: var(--s5);
+}
+
+.HowItWorks p {
+  margin-top: var(--s3);
+}
+
+.HowItWorks-lead {
+  font-size: var(--text-l);
+}
+
+.HowItWorks-verdicts {
+  margin-top: var(--s3);
+}
+
+.HowItWorks-verdicts > div {
+  margin-top: var(--s4);
+}
+
+.HowItWorks-verdicts dt {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  font-weight: 650;
+}
+
+.HowItWorks-verdicts dd {
+  padding-left: calc(32px + var(--s3));
+}
+
+.HowItWorks-area h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.HowItWorks-area ul {
+  margin-top: var(--s4);
+}
+
+.HowItWorks-area li {
+  display: grid;
+  grid-template-columns: 1fr 9rem;
+  align-items: baseline;
+  gap: var(--s1) var(--s4);
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.HowItWorks-area li p {
+  margin: 0;
+}
+
+.HowItWorks-flag strong {
+  color: var(--ink);
+}
+
+@media (max-width: 30rem) {
+  .HowItWorks-area li {
+    grid-template-columns: 1fr;
+  }
+}
+
+.HowItWorks-changes li {
+  margin-top: var(--s3);
+}
+
+.HowItWorks .HowItWorks-area {
+  margin-top: var(--s7);
+}
+
+.HowItWorks .HowItWorks-area h3 {
+  margin-top: 0;
+  font-size: var(--text-l);
+}

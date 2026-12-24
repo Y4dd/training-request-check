@@ -1,0 +1,131 @@
+import { describe, expect, it } from 'vitest'
+import { AREAS, DONE_BEFORE_ID, QUESTIONS } from '../../data/questions'
+import { FALLBACK_SUGGESTION, SUGGESTIONS } from '../../data/suggestions'
+import type { Question } from '../../types'
+import { explainVerdict, unsureCaution } from '../explain'
+import { rankAreas } from '../rank'
+import { FLAG_AT, scoreAreas } from '../score'
+import { onlyUnsure, suggestFor, TOP_AREAS, topAreas } from '../suggest'
+import { evaluate, MAX_UNANSWERED } from '../verdict'
+import { answersWith, idsIn } from './helpers'
+
+const allIds = QUESTIONS.map((q) => q.id)
+/** One blank in each of the first `n` areas. */
+const spreadBlanks = (n: number) => AREAS.slice(0, n).map((a) => idsIn(a.id)[0]!)
+
+describe('plan gaps', () => {
+  it('2: the limit counts blanks, not answers', () => {
+    expect(evaluate(answersWith({ blank: spreadBlanks(MAX_UNANSWERED) })).verdict).not.toBe('incomplete')
+    expect(evaluate(answersWith({ blank: spreadBlanks(MAX_UNANSWERED + 1) })).verdict).toBe('incomplete')
+
+    const added: Question = { id: 'skill-4', area: 'skill', flagWhen: 'no', weight: 1, text: 'Added?' }
+    const old = answersWith({ blank: spreadBlanks(MAX_UNANSWERED) })
+    expect(evaluate(old, [...QUESTIONS, added]).verdict).toBe('incomplete')
+  })
+
+  it('3: downgraded only when "likely" was turned down, and flagged holds question ids', () => {
+    const notFirst = evaluate(answersWith({ flag: ['skill-3', ...idsIn('consequences')] }))
+    expect(notFirst.downgraded).toBe(false)
+    expect(notFirst.flagged).toEqual([...idsIn('consequences'), 'skill-3'])
+    expect(evaluate(answersWith({ flag: ['skill-1'] })).downgraded).toBe(false)
+  })
+
+  it('4: an area with no answers has no score', () => {
+    const result = evaluate(answersWith({ blank: idsIn('skill') }))
+    expect(result.scores.map((s) => s.area)).not.toContain('skill')
+    expect(result.unansweredAreas).toEqual(['skill'])
+    expect(result.verdict).toBe('incomplete')
+  })
+
+  it('5: a flagged area with no matching suggestion gets the fallback', () => {
+    for (const flagged of [['skill-2'], ['capacity-1'], []]) {
+      const area = flagged[0] === 'capacity-1' ? 'capacity' : 'skill'
+      expect(suggestFor(area, flagged)).toEqual([FALLBACK_SUGGESTION])
+    }
+  })
+
+  it('6: the caution counts the Unsure answers', () => {
+    const result = evaluate(answersWith({ unsure: allIds }))
+    expect(result.verdict).toBe('partly')
+    expect(unsureCaution(result)).toBe(`${allIds.length} answers are Unsure. Settling them could change this result.`)
+    expect(unsureCaution(evaluate(answersWith({ unsure: ['skill-1'] })))).toMatch(/^1 answer is Unsure/)
+    expect(unsureCaution(evaluate(answersWith()))).toBeNull()
+    expect(unsureCaution(evaluate(answersWith({ unsure: ['feedback-1'], blank: idsIn('skill') })))).toBeNull()
+  })
+
+  it('6: a verdict that rests on Unsure answers alone says so', () => {
+    const result = evaluate(answersWith({ unsure: idsIn('skill') }))
+    expect(result.verdict).toBe('likely')
+    expect(explainVerdict(result)).toMatch(/only because its answers are Unsure/)
+    expect(onlyUnsure('skill', result.flagged)).toBe(true)
+    expect(explainVerdict(evaluate(answersWith({ flag: ['skill-1'], unsure: ['skill-3'] })))).not.toMatch(/Unsure/)
+  })
+
+  it('7: no area flagged says to recheck the gap', () => {
+    const result = evaluate(answersWith())
+    expect(topAreas(result)).toEqual([])
+    expect(explainVerdict(result)).toMatch(/No cause stands out.*rechecking the gap/)
+  })
+
+  it('18: the flag uses the rounded score', () => {
+    const questions = [8, 10, 9].map((weight, i): Question => ({ ...QUESTIONS[i]!, weight }))
+    const { scores } = scoreAreas(questions, answersWith({ flag: ['expectations-1'] }, questions))
+    expect((100 * 8) / 27).toBeLessThan(FLAG_AT)
+    expect(scores[0]).toMatchObject({ score: FLAG_AT, flagged: true })
+  })
+})
+
+describe('answers and order', () => {
+  it('ignores unknown ids and takes the last of two answers', () => {
+    const result = evaluate([
+      ...answersWith({ unsure: ['feedback-1'] }),
+      { questionId: 'gone-1', value: 'unsure' },
+      { questionId: 'feedback-1', value: 'yes' },
+    ])
+    expect(result).toEqual(evaluate(answersWith()))
+  })
+
+  it('ranks without changing its input', () => {
+    const scores = scoreAreas(QUESTIONS, answersWith({ flag: idsIn('capacity') })).scores
+    const before = [...scores]
+    expect(rankAreas(scores)[0]?.area).toBe('capacity')
+    expect(scores).toEqual(before)
+  })
+
+  it('shows at most TOP_AREAS flagged areas', () => {
+    expect(topAreas(evaluate(answersWith({ flag: allIds })))).toHaveLength(TOP_AREAS)
+  })
+})
+
+describe('incomplete wording', () => {
+  const why = (blank: string[]) => explainVerdict(evaluate(answersWith({ blank })))
+
+  it('says how many more answers are needed', () => {
+    expect(why(spreadBlanks(MAX_UNANSWERED + 1))).toContain('at least 1 more question to')
+    expect(why(spreadBlanks(MAX_UNANSWERED + 2))).toContain('at least 2 more questions to')
+  })
+
+  it('names the areas with no answers', () => {
+    expect(why(idsIn('skill'))).toBe('Skill has no answers yet. Answer at least one question there to get a verdict.')
+    expect(why(allIds)).toContain('Expectations, Feedback, Resources, Consequences, Skill and Capacity have no answers yet.')
+    expect(why([...idsIn('skill'), ...idsIn('capacity')])).toContain('including at least one in each of those areas')
+  })
+})
+
+describe('data integrity', () => {
+  const questionIds = new Set(allIds)
+
+  it('has unique ids', () => {
+    expect(questionIds.size).toBe(QUESTIONS.length)
+    expect(new Set(SUGGESTIONS.map((s) => s.id)).size).toBe(SUGGESTIONS.length)
+  })
+
+  it('names only real questions', () => {
+    const named = [DONE_BEFORE_ID, ...SUGGESTIONS.flatMap((s) => [s.onlyWhen, s.unless])].filter((id) => id !== undefined)
+    expect(named.filter((id) => !questionIds.has(id))).toEqual([])
+  })
+
+  it('has a question in every area', () => {
+    for (const { id } of AREAS) expect(idsIn(id).length).toBeGreaterThan(0)
+  })
+})

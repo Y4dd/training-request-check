@@ -1,0 +1,62 @@
+/*
+ * The look borrows from public wayfinding signs: ink panels, pictograms, one signal yellow.
+ * Yellow means "go here": the next action, the current place, the areas to look at first. Nothing else is yellow.
+ */
+:root {
+  color-scheme: light dark;
+
+  --ground: light-dark(#eef0f3, #0f1114);
+  --surface: light-dark(#ffffff, #191c21);
+  --surface-2: light-dark(#f6f7f9, #22262d);
+  --ink: light-dark(#15181d, #f2f4f7);
+  --ink-2: light-dark(#4d5561, #b4bcc7);
+  --line: light-dark(#d5dae1, #333943);
+  --line-strong: light-dark(#6f7885, #868f9c);
+
+  /* A sign panel is dark in both themes. */
+  --sign: light-dark(#15181d, #232932);
+  --sign-2: light-dark(#262b33, #343c47);
+  --sign-ink: #ffffff;
+  --sign-ink-2: #c3cad4;
+  --sign-line: light-dark(#454c57, #4d5765);
+
+  --go: #ffc800;
+  --go-hover: #ffd84d;
+  --on-go: #15181d;
+
+  --bad: light-dark(#b3261e, #ff9d94);
+  --bad-ground: light-dark(#fdeeec, #3a1b19);
+  --focus: light-dark(#15181d, #ffc800);
+
+  --font: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.125rem;
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+
+  --radius: 6px;
+  --radius-l: 10px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Things on a sign use these names, so one class turns a panel and everything in it. */
+.sign {
+  --ink: var(--sign-ink);
+  --ink-2: var(--sign-ink-2);
+  --surface: var(--sign);
+  --surface-2: var(--sign-2);
+  --line: var(--sign-line);
+  --focus: var(--go);
+  background: var(--sign);
+  color: var(--ink);
+}

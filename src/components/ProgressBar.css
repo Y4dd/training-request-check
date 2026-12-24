@@ -1,0 +1,43 @@
+.progress-bar {
+  display: grid;
+  gap: var(--s1);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-bar progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+/* The two engines name these parts differently, and one unknown name voids a whole rule. */
+.progress-bar ::-webkit-progress-bar {
+  background: none;
+}
+
+.progress-bar ::-webkit-progress-value {
+  background: var(--ink);
+  transition: width 0.2s var(--ease);
+}
+
+.progress-bar ::-moz-progress-bar {
+  background: var(--ink);
+}
+
+/* A chosen color scheme such as Windows contrast themes removes backgrounds, so the fill is drawn in its text color. */
+@media (forced-colors: active) {
+  .progress-bar ::-webkit-progress-value {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .progress-bar ::-moz-progress-bar {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
